@@ -1,0 +1,68 @@
+#1 Captures all packets on interface enp0s3 in real-time
+tcpdump -i enp0s3
+
+#2 Captures only 10 packets and stops automatically
+tcpdump -c 10
+
+#3 Captures all packets to and from a specific IP address
+sudo tcpdump host 192.168.36.165
+
+#4 Captures all traffic on port 80 (HTTP)
+sudo tcpdump port 80
+
+#5 Captures packets in real-time until manually stopped
+tcpdump
+
+#6 Captures packets and saves them to capture.pcap file
+sudo tcpdump -i enp0s3 -w capture.pcap
+
+#7 Reads and displays packets from capture.pcap file
+tcpdump -r capture.pcap
+
+#8 Captures packets from specific host and saves to file
+tcpdump host 192.168.36.165 -w capture.pcap
+
+#9 Captures only ICMP (ping) packets
+tcpdump icmp
+
+#10 Captures ICMP packets from/to a specific host
+tcpdump icmp and host 192.168.36.165
+
+#11 Captures ICMP packets on interface eth0 for a host
+tcpdump -i eth0 icmp and host 192.168.36.165
+
+#12 Lists all available network interfaces
+sudo tcpdump -D
+
+#13 Captures packets from all interfaces
+sudo tcpdump -i any
+
+#14 Reads packets from file with numeric output and hex dump
+sudo tcpdump -n -xx -r tcpsyn.pcap
+
+#15 Captures TCP packets with SYN flag (connection start)
+sudo tcpdump -i enp0s3 "tcp[tcpflags] & (tcp-syn) != 0"
+
+#16 Captures TCP SYN packets and saves to tcpsyn.pcap
+sudo tcpdump -n -i enp0s3 'tcp[tcpflags] & (tcp-syn) != 0' -w tcpsyn.pcap
+
+#17 Captures TCP packets with ACK flag
+sudo tcpdump -i enp0s3 "tcp[tcpflags] & (tcp-ack) != 0"
+
+#18 Captures TCP packets with FIN flag (connection close)
+sudo tcpdump -i enp0s3 "tcp[tcpflags] & (tcp-fin) != 0"
+
+#19 Captures TCP packets with SYN or ACK flags
+sudo tcpdump -i enp0s3 "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
+
+#20 Captures HTTP (port 80) traffic from bnmit.org with SYN/ACK flags
+sudo tcpdump -i enp0s3 -nn -p "host bnmit.org and port 80 and tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
+
+#21 Captures HTTPS (port 443) traffic from bnmit.org with SYN/ACK flags
+sudo tcpdump -i enp0s3 -nn -p "host bnmit.org and port 443 and tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
+
+#22 Captures only outgoing packets on interface enp0s3
+sudo tcpdump -i enp0s3 -Q out
+
+#23 Captures only incoming packets on interface enp0s3
+sudo tcpdump -i enp0s3 -Q in
